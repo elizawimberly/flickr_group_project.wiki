@@ -1,6 +1,6 @@
 # Features List for FlickrClone
 
-FlickrClone, a Flickr clone, is a site where users can upload photos, collect them in an album, add tags for reference, and comment on other users photos
+Flare, a Flickr clone, is a site where users can upload photos, collect them in an album, add tags for reference, and comment on other users photos
 
 ## 1. New account creation, log in, log out, and guest/demo login
 
