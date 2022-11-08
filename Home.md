@@ -1,6 +1,6 @@
-### Welcome to the Flickr Group Project wiki!
+### Welcome to Flare! A Flickr Clone
 
 Group members:
-Eliza Wimberly
-Yasamine Cruz
-Justin Rife
+* Eliza Wimberly
+* Yasamine Cruz
+* Justin Rife
