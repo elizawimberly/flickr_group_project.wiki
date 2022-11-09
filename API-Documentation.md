@@ -1,0 +1,1002 @@
+
+## API Documentation
+
+## USER AUTHENTICATION/AUTHORIZATION
+
+### All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
+
+- Request: endpoints that require proper authorization
+- Error Response: Require proper authorization
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Forbidden",
+      "statusCode": 403
+    }
+    ```
+
+### Get the Current User
+
+Returns the information about the current user that is logged in.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/session
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com"
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - URL: /api/session
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+- Error Response: Invalid credentials
+
+  - Status Code: 401
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Email is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - URL: /api/users
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+- Error response: User already exists with the specified email
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required"
+      }
+    }
+    ```
+
+## PHOTOS
+
+### Get all Photos
+
+Returns all the photos.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/photos
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Photos": [
+        {
+          "id": 1,
+          "userId": 1,
+          "albumId": 1,
+          "name": "Evening Tennis on the Water",
+          "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+          "url": "photo.url",
+          "private": true,
+          "takenOn": "2021-11-19 20:39:36",
+          "createdAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get all Photos uploaded by the Current User
+
+Returns all the photos.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/photos/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Photos": [
+        {
+          "id": 1,
+          "userId": 1,
+          "albumId": 1,
+          "name": "Evening Tennis on the Water",
+          "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+          "url": "photo.url",
+          "private": true,
+          "takenOn": "2021-11-19 20:39:36",
+          "createdAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get details of a Photo by ID
+
+Returns the details of a photo specified by its id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/photos/:photoId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "albumId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+      "url": "photo.url",
+      "private": true,
+      "takenOn": "2021-11-19 20:39:36",
+      "Comments": [
+        {
+          "commentId": 1,
+          "userId": 2,
+          "comment": "Great photo!"
+        }
+      ],
+      "Tags": [
+        {
+          "tagId": 1,
+          "tag": "Sports"
+        }
+      ],
+      "createdAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Photo
+
+Creates and returns a new photo.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/photos
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "albumId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+      "url": "photo.url",
+      "private": true,
+      "takenOn": "2021-11-19 20:39:36",
+      "Tags": [
+        {
+          "tag": "Sports"
+        }
+      ]
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "albumId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+      "url": "photo.url",
+      "private": true,
+      "takenOn": "2021-11-19 20:39:36",
+      "Tags": [
+        {
+          "tag": "Sports"
+        }
+      ],
+      "createdAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "albumId": "Album does not exist",
+        "name": "Name must be 60 characters or less",
+        "about": "About must be 50 characters or more",
+        "private": "Private must be a boolean",
+        "url": "Url is required",
+        "takenOn": "Taken On must be a date"
+      }
+    }
+    ```
+
+### Edit a Photo
+
+Updates and returns an existing photo.
+
+- Require Authentication: true
+- Require proper authorization: Photo must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/photos/:photoId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "albumId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+      "private": true,
+      "takenOn": "2021-11-19 20:39:36"
+    }
+    ```
+
+  - Successful Response
+
+    - Status Code: 200
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "id": 1,
+        "userId": 1,
+        "albumId": 1,
+        "name": "Evening Tennis on the Water",
+        "about": "Rounds of tennis betwe  en a tight-nit group of people on the water facing the Brooklyn Bridge  ",
+        "url": "photo.url",
+        "private": true,
+        "takenOn": "2021-11-19 20:39:36",
+        "createdAt": "2021-11-19 20:39:36"
+      }
+      ```
+
+  - Error Response: Body validation error
+
+    - Status Code: 400
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "albumId": "Album does not exist",
+          "name": "Name must be 60 characters or less",
+          "about": "About must be 50 characters or more",
+          "private": "Private must be a boolean",
+          "takenOn": "Taken On must be a date"
+        }
+      }
+      ```
+
+  - Error response: Couldn't find a Photo with the specified id
+
+    - Status Code: 404
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "message": "Photo couldn't be found",
+        "statusCode": 404
+      }
+      ```
+
+### Add Tags to a photo
+
+Adds tags to an existing photo
+
+- Require Authentication: true
+- Require proper authorization: User must own the photo
+- Request
+
+  - Method: Post
+  - URL: /api/photo/:photoId/tags
+  - Body:
+
+    ```json
+    {
+      "Tags": [
+        {
+          "tag": "sports"
+        }
+      ]
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Tags": [
+        {
+          "tagId": "tag",
+          "tag": "sports"
+        }
+      ]
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "comment": "Tags must be between 2 and 10 characters."
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Tag
+
+Removes an existing tag on a photo.
+
+- Require Authentication: true
+- Require proper authorization: Photo must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/photo/:photoId/tags/:tagId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+- Error response: Couldn't find a Comment with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Tag couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Add a Comment to a photo
+
+Adds a comment to an existing photo
+
+- Require Authentication: true
+- Require proper authorization: User must be logged in
+- Request
+
+  - Method: Post
+  - URL: /api/photo/:photoId/comments
+  - Body:
+
+    ```json
+    {
+      "comment": "Great photo!"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "commentId": 1,
+      "comment": "Great photo!"
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "comment": "Comments must be less than 50 characters."
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Comment
+
+Deletes an existing comment on a photo.
+
+- Require Authentication: true
+- Require proper authorization: Comment or Photo must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/photo/:photoId/comments/:commentId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+- Error response: Couldn't find a Comment with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Photo
+
+Deletes an existing photo.
+
+- Require Authentication: true
+- Require proper authorization: Photo must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/photo/:photoId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Photo with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Photo couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Albums
+
+### Get All Albums
+
+Returns all the albums.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/albums
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Albums": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Tennis Photos",
+          "about": "Photos showcasing people's Tennis skills",
+          "createdAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get details of an Album specified by its id
+
+Returns the details of an album specified by its id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/albums/:albumId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Tennis Photos",
+      "about": "Photos showcasing people's Tennis skills",
+      "createdAt": "2021-11-19 20:39:36",
+      "Photos": [
+        {
+          "id": 1,
+          "userId": 1,
+          "albumId": 1,
+          "name": "Evening Tennis on the Water",
+          "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+          "url": "photo.url",
+          "private": true,
+          "takenOn": "2021-11-19 20:39:36",
+          "createdAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Albun with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Album couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create an Album
+
+Creates and returns a new album
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/albums
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Tennis Photos",
+      "about": "Photos showcasing people's Tennis skills",
+      "Photos": [
+        {
+          "photoId": 1
+        }
+      ]
+    }
+    ```
+
+  - Successful Response
+
+    - Status Code: 200
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "id": 1,
+        "userId": 1,
+        "name": "Tennis Photos",
+        "about": "Photos showcasing people's Tennis skills",
+        "createdAt": "2021-11-19 20:39:36",
+        "Photos": [
+          {
+            "id": 1,
+            "userId": 1,
+            "albumId": 1,
+            "name": "Evening Tennis on the Water",
+            "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+            "url": "photo.url",
+            "private": true,
+            "takenOn": "2021-11-19 20:39:36",
+            "createdAt": "2021-11-19 20:39:36"
+          }
+        ]
+      }
+      ```
+
+  - Error Response: Body validation errors
+
+    - Status Code: 400
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "photoId": "Photo does not exist",
+          "name": "Name must be 60 characters or less",
+          "about": "About must be 50 characters or more"
+        }
+      }
+      ```
+
+### Edit an Album specified by its id
+
+Edit and returns an album specified by its id
+
+- Require Authentication: true
+- Require Authorization: Current User must be the owner of the album
+- Request
+
+  - Method: PUT
+  - URL: /api/albums/:albumId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Tennis Photos",
+      "about": "Photos showcasing people's Tennis skills"
+    }
+    ```
+
+  - Successful Response
+
+    - Status Code: 200
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "id": 1,
+        "userId": 1,
+        "name": "Tennis Photos",
+        "about": "Photos showcasing people's Tennis skills",
+        "createdAt": "2021-11-19 20:39:36",
+        "Photos": [
+          {
+            "id": 1,
+            "userId": 1,
+            "albumId": 1,
+            "name": "Evening Tennis on the Water",
+            "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge.",
+            "url": "photo.url",
+            "private": true,
+            "takenOn": "2021-11-19 20:39:36",
+            "createdAt": "2021-11-19 20:39:36"
+          }
+        ]
+      }
+      ```
+
+  - Error Response: Body validation errors
+
+    - Status Code: 400
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "photoId": "Photo does not exist",
+          "name": "Name must be 60 characters or less",
+          "about": "About must be 50 characters or more"
+        }
+      }
+      ```
