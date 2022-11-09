@@ -7,8 +7,8 @@ store = {
         photoData,
       },
       Owner: {
-          ownerData,
-        }
+        ownerData,
+      },
       optionalOrderedList: [],
     },
     singlePhoto: {
@@ -32,7 +32,6 @@ store = {
         },
       },
     },
-    // In this slice we have much more info about the album than in the allAlbums slice.
     singleAlbum: {
       albumData,
       Owner: {
