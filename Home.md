@@ -4,3 +4,4 @@ Group members:
 * Eliza Wimberly
 * Yasamine Cruz
 * Justin Rife
+* Kevin Longboy
