@@ -1,4 +1,6 @@
-### Welcome to Flare! A Flickr Clone
+# Welcome to Flare! A Flickr Clone
+
+##
 
 Group members:
 * Eliza Wimberly
