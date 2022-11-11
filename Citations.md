@@ -5,7 +5,11 @@
 ---
 
 ## Tools
+* [Canva](https://www.canva.com/): used to create branding and logos
+* [Favicon.io](https://favicon.io/): used to create favicon
+* [IconScout](https://iconscout.com/): used to source icons, logos, and other branding
 * [Hipster Ipsum](https://hipsum.co/): lit tool for filling those awk silences
+* [GIPHY](https://giphy.com/create/gifmaker): used to convert .mov files to .gif
 
 ---
 
