@@ -1,4 +1,4 @@
-## Welcome to Flare!
+## Welcome to the Flare API Wiki!
 
 ### Contents
 * [About Us](https://github.com/elizawimberly/flickr_group_project/wiki/About-Us)
