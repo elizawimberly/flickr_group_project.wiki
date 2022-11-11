@@ -213,9 +213,9 @@ _Returns all the photos._
 
 ### Get all Photos uploaded by the Current User
 
-_Returns all the photos._
+_Returns all the photos by the current user._
 
-> - Require Authentication: false
+> - Require Authentication: true
 > - Request
 >   - Method: GET
 >   - URL: /api/photos/current
