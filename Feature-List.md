@@ -1,9 +1,9 @@
 ## Contents 
-1. [Accounts]
-2. [Photos]
-3. [Albums]
-4. [Comments]
-5. [Tags]
+1. [Accounts](https://github.com/elizawimberly/flickr_group_project/wiki/Feature-List#accounts)
+2. [Photos](https://github.com/elizawimberly/flickr_group_project/wiki/Feature-List#photos)
+3. [Albums](https://github.com/elizawimberly/flickr_group_project/wiki/Feature-List#albums)
+4. [Comments](https://github.com/elizawimberly/flickr_group_project/wiki/Feature-List#comments)
+5. [Tags](https://github.com/elizawimberly/flickr_group_project/wiki/Feature-List#tags)
 
 ---
 
