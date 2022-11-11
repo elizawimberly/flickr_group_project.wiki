@@ -1,5 +1,5 @@
 ## Contents 
-1. [Account]
+1. [Accounts]
 2. [Photos]
 3. [Albums]
 4. [Comments]
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. New account creation, log in, log out, and guest/demo login
+## User Account
 
 * Users can sign up, log in, and log out.
 * Users can use a demo log in to try the site.
@@ -17,7 +17,7 @@
 
 ---
 
-## 2. Photos
+## Photos
 
 * Logged in users can upload a photo
 * Logged in users can edit and delete their own photos
