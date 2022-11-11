@@ -1,4 +1,5 @@
-## Welcome to Flare! A Flickr Clone
+## Welcome to Flare! 
+_A Flickr Clone_
 
 ### Contents
 * [About Us](https://github.com/elizawimberly/flickr_group_project/wiki/About-Us)
