@@ -97,7 +97,7 @@ const store = {
         },
 
         // Branch B
-        singleAlbum: {
+        singleAlbumDetails: {
             id: number,
             userId: number,
             name: string,
