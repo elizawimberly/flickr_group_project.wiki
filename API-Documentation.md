@@ -316,6 +316,7 @@ _Creates and returns a new photo._
 >       "takenOn": "2021-11-19 20:39:36",
 >       "Tags": [
 >         {
+>           "tagId": 1,
 >           "tag": "Sports"
 >         }
 >       ]
@@ -338,6 +339,7 @@ _Creates and returns a new photo._
 >       "takenOn": "2021-11-19 20:39:36",
 >       "Tags": [
 >         {
+>           "tagId": 1,
 >           "tag": "Sports"
 >         }
 >       ],
@@ -396,7 +398,7 @@ _Updates and returns an existing photo._
 >         "userId": 1,
 >         "albumId": 1,
 >         "name": "Evening Tennis on the Water",
->         "about": "Rounds of tennis betwe  en a tight-nit group of people on the water facing the Brooklyn Bridge  ",
+>         "about": "Rounds of tennis between a tight-nit group of people on the water facing the Brooklyn Bridge  ",
 >         "url": "photo.url",
 >         "private": true,
 >         "takenOn": "2021-11-19 20:39:36",
@@ -447,6 +449,7 @@ _Adds tags to an existing photo_
 >     {
 >       "Tags": [
 >         {
+>           "tagId": 1,
 >           "tag": "sports"
 >         }
 >       ]
