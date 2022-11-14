@@ -441,7 +441,7 @@ _Adds tags to an existing photo_
 > - Require proper authorization: User must own the photo
 > - Request
 >   - Method: Post
->   - URL: /api/photo/:photoId/tags
+>   - URL: /api/photos/:photoId/tags
 >   - Body:
 >     ```json
 >     {
@@ -501,7 +501,7 @@ _Removes an existing tag on a photo._
 > - Require proper authorization: Photo must belong to the current user
 > - Request
 >   - Method: DELETE
->   - URL: /api/photo/:photoId/tags/:tagId
+>   - URL: /api/photos/:photoId/tags/:tagId
 >   - Body: none
 > - Successful Response
 >   - Status Code: 200
@@ -546,7 +546,7 @@ _Adds a comment to an existing photo_
 > - Require proper authorization: User must be logged in
 > - Request
 >   - Method: Post
->   - URL: /api/photo/:photoId/comments
+>   - URL: /api/photos/:photoId/comments
 >   - Body:
 >     ```json
 >     {
@@ -598,7 +598,7 @@ _Deletes an existing comment on a photo._
 > - Require proper authorization: Comment or Photo must belong to the current user
 > - Request
 >   - Method: DELETE
->   - URL: /api/photo/:photoId/comments/:commentId
+>   - URL: /api/photos/:photoId/comments/:commentId
 >   - Body: none
 > - Successful Response
 >   - Status Code: 200
@@ -642,7 +642,7 @@ _Deletes an existing photo._
 > - Require proper authorization: Photo must belong to the current user
 > - Request
 >   - Method: DELETE
->   - URL: /api/photo/:photoId
+>   - URL: /api/photos/:photoId
 >   - Body: none
 > - Successful Response
 >   - Status Code: 200
