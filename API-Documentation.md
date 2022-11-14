@@ -879,3 +879,36 @@ _Edit and returns an album specified by its id_
 >         }
 >       }
 >       ```
+
+### Delete an Album
+
+_Deletes an existing album._
+
+> - Require Authentication: true
+> - Require proper authorization: Album must belong to the current user
+> - Request
+>   - Method: DELETE
+>   - URL: /api/albums/:albumId
+>   - Body: none
+> - Successful Response
+>   - Status Code: 200
+>   - Headers:
+>     - Content-Type: application/json
+>   - Body:
+>     ```json
+>     {
+>       "message": "Successfully deleted",
+>       "statusCode": 200
+>     }
+>     ```
+> - Error response: Couldn't find an Album with the specified id
+>   - Status Code: 404
+>   - Headers:
+>     - Content-Type: application/json
+>   - Body:
+>     ```json
+>     {
+>       "message": "Album couldn't be found",
+>       "statusCode": 404
+>     }
+>     ```
